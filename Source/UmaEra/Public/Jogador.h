@@ -6,6 +6,10 @@
 class UBando;
 class ACarta;
 class AReino;
+class AMarcadorControle;
+class UCartasVisiveis;
+class AJogo;
+
 
 UCLASS()
 class UMAERA_API AJogador : public APlayerController
@@ -28,6 +32,11 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Status Jogador")
     TArray<ACarta*> MaoJogador;
 
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Status Jogador")
+    TArray<AMarcadorControle*> MarcadoresDisponiveis;
+
+    // --- Acoes -------------------------------------------------------------
+
     UFUNCTION(BlueprintCallable, Category = "Acoes Jogador")
     void JogarBando(UBando* Bando);
 
@@ -35,11 +44,11 @@ public:
     void RecrutarAliado(FString Tipo);
 
     UFUNCTION(BlueprintCallable, Category = "Acoes Jogador")
-    void DescartarMao(class UCartasVisiveis* CartasVisiveis);
+    void DescartarMao(UCartasVisiveis* CartasVisiveis);
 
     UFUNCTION(BlueprintCallable, Category = "Acoes Jogador")
     void ReceberPontos(int32 Pontos);
 
     UFUNCTION(BlueprintCallable, Category = "Acoes Jogador")
-    void PosicionarMarcador(AReino* Reino);
+    AMarcadorControle* PosicionarMarcador(AReino* Reino);
 };

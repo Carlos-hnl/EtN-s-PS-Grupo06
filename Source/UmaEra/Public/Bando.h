@@ -5,6 +5,7 @@
 
 class ACarta;
 
+
 UCLASS(BlueprintType, Blueprintable)
 class UMAERA_API UBando : public UObject
 {
@@ -18,7 +19,7 @@ public:
     TArray<ACarta*> CartasNoBando;
 
     UFUNCTION(BlueprintCallable, Category = "Bando")
-    bool ValidarBando();
+    bool ValidarBando() const;
 
     UFUNCTION(BlueprintCallable, Category = "Bando")
     int32 CalcularTamanho() const;
@@ -27,5 +28,11 @@ public:
     void DefinirLider(ACarta* NovaCarta);
 
     UFUNCTION(BlueprintCallable, Category = "Bando")
-    int32 CalcularPontuacao();
+    int32 CalcularPontuacao() const;
+
+    UFUNCTION(BlueprintCallable, Category = "Bando")
+    ACarta* GetLider() const { return Lider; }
+
+    UFUNCTION(BlueprintCallable, Category = "Bando")
+    FString GetCorLider() const;
 };

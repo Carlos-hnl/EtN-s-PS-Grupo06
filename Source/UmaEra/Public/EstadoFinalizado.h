@@ -1,0 +1,15 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "EstadoJogo.h"
+#include "EstadoFinalizado.generated.h"
+
+UCLASS(BlueprintType, Blueprintable)
+class UMAERA_API UEstadoFinalizado : public UEstadoJogo
+{
+    GENERATED_BODY()
+
+public:
+    virtual void Iniciar(AJogo* Jogo)      override;
+    virtual void Encerrar(AJogo* Jogo)     override;
+    virtual void ProximoTurno(AJogo* Jogo) override;
+};

@@ -1,11 +1,16 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "EtNosTypes.h"
 #include "Tribo.generated.h"
 
+class UHabilidade;
+class UBando;
+class AJogador;
+class AJogo;
+
+
 UCLASS()
-class UMAERA_API ATribo : public AActor, public IHabilidade
+class UMAERA_API ATribo : public AActor
 {
     GENERATED_BODY()
 
@@ -13,8 +18,9 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tribo")
     FString Nome;
 
-    UFUNCTION(BlueprintCallable, Category = "Tribo")
-    void AplicarHabilidade(class UBando* Bando);
+    UPROPERTY(EditAnywhere, Instanced, BlueprintReadWrite, Category = "Tribo")
+    UHabilidade* Habilidade;
 
-    virtual void Executar_Implementation(AJogador* Jogador, AJogo* Jogo) override;
+    UFUNCTION(BlueprintCallable, Category = "Tribo")
+    void AplicarHabilidade(AJogador* Jogador, AJogo* Jogo, UBando* Bando);
 };

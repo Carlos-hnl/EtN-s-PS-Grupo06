@@ -19,4 +19,13 @@ public:
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Carta")
     ATribo* TriboDaCarta;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Carta")
+    FString CorReino;
+
+    UFUNCTION(BlueprintCallable, Category = "Carta")
+    ATribo* GetTribo() const { return TriboDaCarta; }
+
+    UFUNCTION(BlueprintCallable, Category = "Carta")
+    FString GetCorReino() const { return CorReino; }
 };
